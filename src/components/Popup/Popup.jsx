@@ -3,6 +3,23 @@ import "./Popup.css";
 import CloseIcon from "../../icons/CloseIcon";
 import { STATUS } from "../../utils/utils";
 
+const getEmojiGrid = (boardStatus) => {
+  const map = {
+    green: "🟩",
+    yellow: "🟨",
+    gray: "⬛",
+  };
+
+  return boardStatus
+    .map((row) =>
+      Object.values(row)
+        .map((v) => map[v])
+        .join("")
+    )
+    .join("\n");
+};
+
+
 const Popup = ({
   trigger,
   setTrigger,
@@ -10,16 +27,33 @@ const Popup = ({
   wordOfTheDay,
   noOfGuess,
   takeMoreGuess,
+  boardStatus,
 }) => {
   const [color, setColor] = useState("black");
 
   const [shouldShowAnswer, setShouldShowAnswer] = useState(false);
+
+  const emojiGrid = getEmojiGrid(boardStatus);
 
   const takeMoreGuessHandler = () => {
     setTrigger(false);
     setShouldShowAnswer(true);
     takeMoreGuess();
   };
+
+  const copyToClipBoardHandler = async () => {
+    
+    // const emojiGrid = getEmojiGrid(guesses);
+    // const shareText = `Wordle Clone #42\n${guesses.length}/6\n\n${emojiGrid}`;
+
+    try {
+      await navigator.share({emojiGrid});
+      console.log("Copied results to clipboard! 🟩");
+    } catch (err) {
+      console.error("Failed to copy:", err);
+    }
+  };
+
 
   return trigger ? (
     <div className="popup-window">
@@ -44,7 +78,17 @@ const Popup = ({
               <div className="answer-text">The word set was:</div>
               <div className="answer">{wordOfTheDay}</div>
               {winStatus === STATUS.WIN && (
-                <div className="guesses"> Turns took to guess: {noOfGuess}</div>
+                <div>
+                  <pre className="board-status">
+                    {emojiGrid}
+                  </pre>
+                  <button className="copy-clipboard" onClick={copyToClipBoardHandler}>
+                    Copy to clipboard!
+                  </button>
+                  <div className="guesses">
+                    Turns took to guess: {noOfGuess}
+                  </div>
+                </div>
               )}
             </div>
           )}

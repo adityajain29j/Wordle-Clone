@@ -188,6 +188,7 @@ const Board = () => {
         trigger={popupState}
         setTrigger={setPopupState}
         winStatus={textStatus}
+        boardStatus={boardStatus}
         wordOfTheDay={WORD_OF_THE_DAY}
         noOfGuess={guesses.length}
         takeMoreGuess={takeMoreGuess}

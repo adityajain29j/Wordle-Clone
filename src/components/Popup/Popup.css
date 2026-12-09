@@ -46,9 +46,30 @@
   flex-direction: column;
   align-items: center;
   margin: 10px 0;
-  gap: 20px;
+  gap: 16px;
   animation: scale-up .2s ease-in-out;
 }
+
+.board-status {
+  margin-top: 0;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.copy-clipboard {
+  background-color: white;
+  border-radius: 8px;
+  border: 1px solid black;
+  padding: 8px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.copy-clipboard:hover {
+  color: white;
+  background-color: var(--clr-tile-green);
+}
+
 
 @keyframes scale-up {
   from {
